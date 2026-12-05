@@ -53,7 +53,7 @@ client-brand:
     #  - regex: "^Xaero's Minimap$"
     #    type: mod
     #    action: alert
-    # ブランドを偽っているクライアントを BadPacketsT としてフラグします。セッションごとに最大 1 回しかフラグしないため、punishments.yml で低いしきい値を設定してください。
+    # ブランドを偽っているクライアントを BrandSpoof としてフラグします。セッションごとに最大 1 回しかフラグしないため、punishments.yml で低いしきい値を設定してください。
     spoof-check:
         # ブランド偽装チェックを有効にするかどうか
         enabled: false
@@ -195,6 +195,12 @@ VehicleTimer:
     # 目標タイマー値は1.005です
     setbackvl: 10
 
+FastBreak:
+    # ブロックを速く壊しすぎた場合に、検出するまで許容する有利時間（ミリ秒）
+    break-threshold: 1000
+    # 前のブロックの直後に次のブロックを壊し始めた場合に、検出するまで許容する有利時間（ミリ秒）
+    delay-threshold: 1000
+
 PacketOrderI:
     # プレイヤーが1.7のアニメーションMODを使用したことで検出されている場合に有効にします
     exempt-placing-while-digging: false
@@ -273,6 +279,9 @@ debug-pipeline-on-join: false
 
 # 実験的なチェックを有効にします
 experimental-checks: false
+
+# メモリ節約のため、同一チャンクセクションをプレイヤー間で共有します（書き込み時コピー）。
+experimental-chunk-sharing: false
 
 reset-item-usage-on-item-update: true
 reset-item-usage-on-attack: true

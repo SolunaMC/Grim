@@ -51,7 +51,7 @@ client-brand:
     #  - regex: "^Xaero's Minimap$"
     #    type: mod
     #    action: alert
-    # Flaggt Clients, die bei ihrer Marke lügen, als BadPacketsT. Schlägt höchstens einmal pro Sitzung an, gib ihr also einen niedrigen Schwellenwert in punishments.yml.
+    # Flaggt Clients, die bei ihrer Marke lügen, als BrandSpoof. Schlägt höchstens einmal pro Sitzung an, gib ihr also einen niedrigen Schwellenwert in punishments.yml.
     spoof-check:
         # Soll die Prüfung auf gefälschte Marken aktiviert sein?
         enabled: false
@@ -190,6 +190,12 @@ VehicleTimer:
     # Ziel 1,005 Timer
     setbackvl: 10
 
+FastBreak:
+    # Wie viele Millisekunden Vorteil durch zu schnelles Abbauen von Blöcken, bevor markiert wird
+    break-threshold: 1000
+    # Wie viele Millisekunden Vorteil durch zu frühes Beginnen des nächsten Blocks nach dem letzten, bevor markiert wird
+    delay-threshold: 1000
+
 PacketOrderI:
     # Aktivieren, wenn Spieler markiert werden, weil sie 1.7-Animationsmods verwenden
     exempt-placing-while-digging: false
@@ -261,6 +267,9 @@ debug-pipeline-on-join: false
 
 # Aktiviert experimentelle Prüfungen
 experimental-checks: false
+
+# Teilt identische Chunk-Sektionen zwischen Spielern, um Speicher zu sparen (Copy-on-Write bei Änderung).
+experimental-chunk-sharing: false
 
 reset-item-usage-on-item-update: true
 reset-item-usage-on-attack: true

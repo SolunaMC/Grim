@@ -26,11 +26,14 @@ abstract class FabricIntermediaryServerPlayerMixin extends Player {
         super(level, blockPos, gameProfile);
     }
 
-    // Respawn and End exit create a new ServerPlayer; point the cached platform player at it
+    // Minecraft builds a new ServerPlayer on respawn (death, or leaving the End) and copies the old one into it here.
+    // Point Grim's cached platform player at the new one, or it keeps reading the removed player's inventory and world.
+    // Not named with the grim$ prefix: that prefix is the soft-implemented handle interface.
     @Inject(method = "restoreFrom", at = @At("TAIL"))
-    private void onRestoreFrom(ServerPlayer oldPlayer, boolean alive, CallbackInfo ci) {
-        ((FabricPlatformPlayerFactory) GrimAPI.INSTANCE.getPlatformPlayerFactory())
-                .replaceNativePlayer(oldPlayer.getUUID(), (FabricServerPlayerHandle) (Object) this);
+    private void grimac$rebindPlatformPlayer(ServerPlayer oldPlayer, boolean keepEverything, CallbackInfo ci) {
+        if (GrimAPI.INSTANCE.getPlatformPlayerFactory() instanceof FabricPlatformPlayerFactory factory) {
+            factory.replaceNativePlayer(oldPlayer.getUUID(), (FabricServerPlayerHandle) (Object) this);
+        }
     }
 
     public void grim$resyncSharedFlags() {

@@ -51,7 +51,7 @@ client-brand:
     #  - regex: "^Xaero's Minimap$"
     #    type: mod
     #    action: alert
-    # Markası hakkında yalan söyleyen clientleri BadPacketsT olarak işaretler. Oturum başına en fazla bir kez işaretler, bu yüzden punishments.yml içinde ona düşük bir eşik verin.
+    # Markası hakkında yalan söyleyen clientleri BrandSpoof olarak işaretler. Oturum başına en fazla bir kez işaretler, bu yüzden punishments.yml içinde ona düşük bir eşik verin.
     spoof-check:
         # Sahte marka kontrolü etkin olsun mu?
         enabled: false
@@ -190,6 +190,12 @@ VehicleTimer:
     # Hedef 1.005 timer
     setbackvl: 10
 
+FastBreak:
+    # İşaretlemeden önce blokları çok hızlı kırmaktan kaç milisaniye avantaj sağlanabilir
+    break-threshold: 1000
+    # İşaretlemeden önce bir önceki bloktan hemen sonra yeni bloğu kırmaya başlamaktan kaç milisaniye avantaj sağlanabilir
+    delay-threshold: 1000
+
 PacketOrderI:
     # Oyuncular 1.7 animasyon modlarını kullandıkları için işaretleniyorsa etkinleştirin
     exempt-placing-while-digging: false
@@ -264,6 +270,9 @@ debug-pipeline-on-join: false
 
 # Deneysel kontrolleri etkinleştir
 experimental-checks: false
+
+# Bellek tasarrufu için aynı chunk bölümlerini oyuncular arasında paylaşır (yazma sırasında kopyalama).
+experimental-chunk-sharing: false
 
 reset-item-usage-on-item-update: true
 reset-item-usage-on-attack: true

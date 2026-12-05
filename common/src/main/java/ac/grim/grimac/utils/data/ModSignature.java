@@ -21,7 +21,7 @@ public record ModSignature(@NotNull Pattern pattern, @NotNull String name) {
     public static final ModSignature FORGE = of("^(forge|fml):", "Forge"); // forge:handshake, fml:handshake, fml:hs (ViaVersion)
     public static final ModSignature FORGE_LEGACY = of("^(FML|FML\\|HS|FML\\|MP|FORGE)$", "Forge"); // Forge 1.8 - 1.12
 
-    // Only a mod loader registers these, used by BadPacketsT
+    // Only a mod loader registers these, used by BrandSpoof
     public static final List<ModSignature> MOD_LOADERS = List.of(FABRIC_API, NEOFORGE, FORGE, FORGE_LEGACY);
 
     public static final List<ModSignature> BUILT_IN = List.of(
