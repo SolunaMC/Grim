@@ -3,7 +3,6 @@ package ac.grim.grimac.checks.impl.misc;
 import ac.grim.grimac.GrimAPI;
 import ac.grim.grimac.api.config.ConfigManager;
 import ac.grim.grimac.checks.GrimProcessor;
-import ac.grim.grimac.checks.impl.badpackets.BadPacketsT;
 import ac.grim.grimac.checks.type.PacketReceiveListener;
 import ac.grim.grimac.player.GrimPlayer;
 import ac.grim.grimac.utils.anticheat.LogUtil;
@@ -109,7 +108,7 @@ public class ClientBrand extends GrimProcessor implements PacketReceiveListener 
             // column now filled in. NOOP impl skips the work entirely.
             GrimAPI.INSTANCE.getDataStoreLifecycle().liveWriteHooks().observeBrandFromCheck(player);
         } else if (firstValidBrand != null) {
-            player.checkManager.get(BadPacketsT.class).onLaterBrand(firstValidBrand, readBrand(data));
+            player.checkManager.get(BrandSpoof.class).onLaterBrand(firstValidBrand, readBrand(data));
         }
 
         // https://github.com/MinecraftForge/MinecraftForge/issues/9309
@@ -158,7 +157,7 @@ public class ClientBrand extends GrimProcessor implements PacketReceiveListener 
     // The brand and the registrations arrive in any order
     private void onClientInfoChanged() {
         String knownBrand = hasBrand ? brand : null;
-        player.checkManager.get(BadPacketsT.class).onClientInfo(knownBrand, channels);
+        player.checkManager.get(BrandSpoof.class).onClientInfo(knownBrand, channels);
 
         List<ClientRule> rules = GrimAPI.INSTANCE.getConfigManager().getClientRules();
         if (rules.isEmpty()) return;

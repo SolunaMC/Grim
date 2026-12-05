@@ -25,6 +25,7 @@ import ac.grim.grimac.platform.api.sender.Sender;
 import ac.grim.grimac.player.GrimPlayer;
 import ac.grim.grimac.utils.anticheat.LogUtil;
 import ac.grim.grimac.utils.anticheat.MessageUtil;
+import ac.grim.grimac.utils.common.BrigadierArgumentUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -124,7 +125,10 @@ public class GrimHistory implements BuildableCommand {
                     .literal("history", "hist")
                     .permission("grim.history");
             if (withPlayerLiteral) b = b.literal("player");
-            return b.required("target", StringParser.stringParser(), targetSuggestions);
+            // Brigadier's word parser rejects valid offline-mode names such as "*_Easy".
+            // QUOTED keeps ordinary names unchanged while allowing those names to be entered
+            // as quoted single arguments.
+            return b.required("target", StringParser.quotedStringParser(), targetSuggestions);
         };
 
         // handleSessionHelp echoes whichever prefix was used.
@@ -696,7 +700,9 @@ public class GrimHistory implements BuildableCommand {
         SuggestionProvider<Sender> onlineProvider = arguments.onlinePlayerSuggestions();
         return SuggestionProvider.blocking((ctx, in) -> {
             String partial = in.remainingInput();
-            String partialLower = partial == null ? "" : partial.toLowerCase(Locale.ROOT);
+            if (partial == null) partial = "";
+            partial = BrigadierArgumentUtil.stripOpeningQuote(partial);
+            String partialLower = partial.toLowerCase(Locale.ROOT);
 
             List<Suggestion> onlineSuggestions;
             try {
@@ -708,13 +714,16 @@ public class GrimHistory implements BuildableCommand {
                 onlineSuggestions = List.of();
             }
 
-            if (partialLower.isEmpty()) return onlineSuggestions;
+            if (partialLower.isEmpty()) {
+                BrigadierArgumentUtil.quoteSuggestions(onlineSuggestions);
+                return onlineSuggestions;
+            }
 
             Set<String> seen = new HashSet<>();
             List<Suggestion> out = new ArrayList<>();
             for (Suggestion s : onlineSuggestions) {
                 if (seen.add(s.suggestion().toLowerCase(Locale.ROOT))) {
-                    out.add(s);
+                    out.add(BrigadierArgumentUtil.quoteSuggestion(s));
                     if (out.size() >= MAX_PLAYER_SUGGESTIONS) return out;
                 }
             }
@@ -735,7 +744,7 @@ public class GrimHistory implements BuildableCommand {
             if (names == null) return out;
             for (String name : names) {
                 if (seen.add(name.toLowerCase(Locale.ROOT))) {
-                    out.add(Suggestion.suggestion(name));
+                    out.add(Suggestion.suggestion(BrigadierArgumentUtil.quoteIfNeeded(name)));
                     if (out.size() >= MAX_PLAYER_SUGGESTIONS) return out;
                 }
             }

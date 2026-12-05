@@ -118,10 +118,9 @@ public class FabricPlatformPlayerFactory extends AbstractPlatformPlayerFactory<F
 
     @Override
     public void replaceNativePlayer(@NotNull UUID uuid, @NotNull FabricServerPlayerHandle serverPlayerEntity) {
-        PlatformPlayer cachedPlayer = super.cache.getPlayer(uuid);
-        if (cachedPlayer != null) {
-            cachedPlayer.replaceNativePlayer(serverPlayerEntity);
-        }
+        // nothing cached yet (the player was never looked up): the next lookup wraps the new player anyway
+        PlatformPlayer cached = super.cache.getPlayer(uuid);
+        if (cached != null) cached.replaceNativePlayer(serverPlayerEntity);
     }
 
     public AbstractFabricPlatformInventory getPlatformInventory(AbstractFabricPlatformPlayer<?> serverPlayerEntity) {

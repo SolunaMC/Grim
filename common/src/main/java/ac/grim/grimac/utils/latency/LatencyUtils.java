@@ -24,14 +24,6 @@ public class LatencyUtils {
     }
 
     public void addRealTimeTask(int transaction, Runnable runnable) {
-        addRealTimeTask(transaction, false, runnable);
-    }
-
-    public void addRealTimeTaskAsync(int transaction, Runnable runnable) {
-        addRealTimeTask(transaction, true, runnable);
-    }
-
-    public void addRealTimeTask(int transaction, boolean async, Runnable runnable) {
         // Check and insert under the same lock as handleNettySyncTransaction, otherwise a task added from another
         // thread can miss the transaction it was meant for and only run on the next one
         synchronized (this) {
@@ -50,11 +42,7 @@ public class LatencyUtils {
         }
 
         // The player already responded to this transaction
-        if (async) {
-            player.runSafely(runnable);
-        } else {
-            runnable.run();
-        }
+        runnable.run();
     }
 
     public void handleNettySyncTransaction(int transaction) {
