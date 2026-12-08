@@ -105,6 +105,13 @@
       "dependencyDashboardApproval": false
     },
     {
+      "description": "Grim-Artefakte nur als echte Releases (z.B. 1.6.0.13), keine Builds mit Commit-Kürzel wie 1.6.0.13-95aee8d",
+      "matchPackageNames": [
+        "ac.grim.grimac:**"
+      ],
+      "allowedVersions": "/^\\d+(\\.\\d+)+$/"
+    },
+    {
       "description": "Keine SNAPSHOT-Versionen vorschlagen (außer PacketEvents, das es bei Grim nur als Snapshot gibt)",
       "matchDatasources": [
         "maven"
