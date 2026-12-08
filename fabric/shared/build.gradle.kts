@@ -12,7 +12,10 @@ repositories {
         includeGroup("net.fabricmc")
         includeGroup("net.fabricmc.fabric-api")
     }
-    grimMaven()
+    grimPublicArtifacts()
+    exclusive("https://jitpack.io", { mavenContent { releasesOnly() } }) {
+        includeGroup("com.github.Fallen-Breath.conditional-mixin")
+    }
     exclusive("https://nexus.scarsz.me/content/repositories/releases", { mavenContent { releasesOnly() } }) {
         includeGroup("github.scarsz")
     }

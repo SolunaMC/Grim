@@ -16,9 +16,7 @@ repositories {
         includeGroup("net.fabricmc")
         includeGroup("net.fabricmc.fabric-api")
     }
-    // PE releases/snapshots live here; the aggregator-level include(libs.packetevents.fabric)
-    // needs this resolvable even when mavenLocalOverride is off (CI / fresh checkouts).
-    grimMaven()
+    grimPublicArtifacts()
     mavenCentral()
 }
 
